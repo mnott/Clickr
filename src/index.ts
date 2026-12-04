@@ -23,7 +23,7 @@ import {
 } from "./controls.js";
 import { helper } from "./helper.js";
 import { INSTRUCTIONS } from "./instructions.js";
-import { readSkill, SKILL_PROMPT, SKILL_URI } from "./skill.js";
+import { readSkill, SKILL_PROMPT, SKILL_URI, withSkillInstructions } from "./skill.js";
 import { announcement, logStep } from "./steps.js";
 import { tools } from "./tools.js";
 
@@ -37,9 +37,9 @@ const server = new Server(
   { name: "clickr", version: PKG_VERSION },
   {
     capabilities: { tools: {}, resources: {}, prompts: {} },
-    instructions: READONLY
+    instructions: withSkillInstructions(READONLY
       ? `${INSTRUCTIONS}\n\n## READ-ONLY MODE IS ON\n\nClickr was started in read-only mode. Only observing tools are available; actuating tools and \`controls\` are disabled and refused regardless of any control handover.`
-      : INSTRUCTIONS,
+      : INSTRUCTIONS),
   }
 );
 
